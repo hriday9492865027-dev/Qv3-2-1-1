@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quikz - Premium Quiz Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Navigation / Header -->
+        <nav class="navbar">
+            <div class="logo">Quikz</div>
+            <div class="nav-links">
+                <button id="nav-home-btn" class="nav-btn hidden">Home</button>
+                <button id="nav-logout-btn" class="nav-btn hidden">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+
+            <!-- Landing Page -->
+            <section id="landing-view" class="view active">
+                <div class="hero">
+                    <h1>Welcome to Quikz</h1>
+                    <p>The ultimate platform for learning and assessment.</p>
+                    <div class="portal-cards">
+                        <div class="card portal-card" onclick="app.navigateTo('teacher-auth')">
+                            <h2>Teacher Portal</h2>
+                            <p>Manage quizzes and assignments</p>
+                        </div>
+                        <div class="card portal-card" onclick="app.navigateTo('student-auth')">
+                            <h2>Student Portal</h2>
+                            <p>Take quizzes and practice</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teacher Auth -->
+            <section id="teacher-auth-view" class="view hidden">
+                <div class="auth-container">
+                    <h2>Teacher Access</h2>
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="auth.switchTab('teacher', 'signin')">Sign In</button>
+                        <button class="tab-btn" onclick="auth.switchTab('teacher', 'signup')">Sign Up</button>
+                    </div>
+
+                    <!-- Teacher Sign In Form -->
+                    <form id="teacher-signin-form" class="auth-form">
+                        <div class="form-group">
+                            <label>Entry Key</label>
+                            <input type="password" id="teacher-signin-key" required placeholder="Enter Teacher Key">
+                        </div>
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="teacher-signin-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="teacher-signin-password" required>
+                        </div>
+                        <button type="submit" class="btn primary">Sign In</button>
+                    </form>
+
+                    <!-- Teacher Sign Up Form -->
+                    <form id="teacher-signup-form" class="auth-form hidden">
+                        <div class="form-group">
+                            <label>Entry Key</label>
+                            <input type="password" id="teacher-signup-key" required placeholder="Enter Teacher Key">
+                        </div>
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="teacher-signup-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="teacher-signup-password" required>
+                        </div>
+                        <button type="submit" class="btn primary">Sign Up</button>
+                    </form>
+                    <button class="btn text-btn" onclick="app.navigateTo('landing')">Back to Home</button>
+                </div>
+            </section>
+
+            <!-- Student Auth -->
+            <section id="student-auth-view" class="view hidden">
+                <div class="auth-container">
+                    <h2>Student Access</h2>
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="auth.switchTab('student', 'signin')">Sign In</button>
+                        <button class="tab-btn" onclick="auth.switchTab('student', 'signup')">Sign Up</button>
+                    </div>
+
+                    <!-- Student Sign In Form -->
+                    <form id="student-signin-form" class="auth-form">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="student-signin-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="student-signin-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Class Section</label>
+                            <select id="student-signin-section" required>
+                                <option value="">Select Class Section</option>
+                                <option value="Class A">Class A</option>
+                                <option value="Class B">Class B</option>
+                                <option value="Class C">Class C</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn primary">Sign In</button>
+                    </form>
+
+                    <!-- Student Sign Up Form -->
+                    <form id="student-signup-form" class="auth-form hidden">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="student-signup-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="student-signup-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Class Section</label>
+                            <select id="student-signup-section" required>
+                                <option value="">Select Class Section</option>
+                                <option value="Class A">Class A</option>
+                                <option value="Class B">Class B</option>
+                                <option value="Class C">Class C</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn primary">Sign Up</button>
+                    </form>
+                    <button class="btn text-btn" onclick="app.navigateTo('landing')">Back to Home</button>
+                </div>
+            </section>
+
+            <!-- Teacher Dashboard -->
+            <section id="teacher-dashboard-view" class="view hidden">
+                <div class="dashboard-header">
+                    <h2>Teacher Dashboard</h2>
+                    <div class="actions">
+                        <button class="btn secondary" onclick="app.navigateTo('quiz-bank')">Quiz Bank</button>
+                        <button class="btn primary" onclick="app.navigateTo('create-quiz')">Create Assignment</button>
+                    </div>
+                </div>
+                <div class="dashboard-content">
+                    <h3>Recent Activity</h3>
+                    <div id="teacher-activity-list">
+                        <!-- Activity items will be populated here -->
+                        <p class="empty-state">No recent activity.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Bank View -->
+            <section id="quiz-bank-view" class="view hidden">
+                <h2>Quiz Bank</h2>
+                <div class="filters">
+                    <select id="bank-subject-select" onchange="teacher.loadBankQuestions()">
+                        <option value="">Select Subject</option>
+                        <!-- Options populated dynamically -->
+                    </select>
+                    <select id="bank-unit-select" onchange="teacher.loadBankQuestions()">
+                        <option value="">Select Unit</option>
+                        <!-- Options populated dynamically -->
+                    </select>
+                </div>
+
+                <div class="add-question-section card">
+                    <h3>Add New Question</h3>
+                    <form id="add-question-form">
+                        <div class="form-group">
+                            <label>Question Text</label>
+                            <textarea id="new-q-text" required></textarea>
+                        </div>
+                        <div class="options-grid">
+                            <input type="text" id="new-q-opt1" placeholder="Option 1" required>
+                            <input type="text" id="new-q-opt2" placeholder="Option 2" required>
+                            <input type="text" id="new-q-opt3" placeholder="Option 3" required>
+                            <input type="text" id="new-q-opt4" placeholder="Option 4" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Correct Option (1-4)</label>
+                                <select id="new-q-correct" required>
+                                    <option value="0">Option 1</option>
+                                    <option value="1">Option 2</option>
+                                    <option value="2">Option 3</option>
+                                    <option value="3">Option 4</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Level</label>
+                                <select id="new-q-level" required>
+                                    <option value="easy">Easy</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="hard">Hard</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn primary">Add Question</button>
+                    </form>
+                </div>
+
+                <div id="bank-questions-list" class="questions-list">
+                    <!-- Questions populated here -->
+                </div>
+                <button class="btn text-btn" onclick="app.navigateTo('teacher-dashboard')">Back to Dashboard</button>
+            </section>
+
+            <!-- Create Assignment View -->
+            <section id="create-quiz-view" class="view hidden">
+                <h2>Create Assignment</h2>
+                <div class="step-wizard">
+                    <div class="step active" id="step-1">
+                        <h3>1. Select Topic</h3>
+                        <select id="assign-subject" onchange="teacher.updateAssignmentUnits()">
+                            <option value="">Select Subject</option>
+                        </select>
+                        <select id="assign-unit">
+                            <option value="">Select Unit</option>
+                        </select>
+                        <button class="btn primary" onclick="teacher.goToAssignmentStep(2)">Next</button>
+                    </div>
+
+                    <div class="step hidden" id="step-2">
+                        <h3>2. Select Questions</h3>
+
+                        <div class="selection-mode-toggle" style="margin-bottom: 1rem;">
+                            <label style="margin-right: 1rem;">
+                                <input type="radio" name="select-mode" value="auto" checked
+                                    onchange="teacher.toggleSelectionMode('auto')"> Auto Generate
+                            </label>
+                            <label>
+                                <input type="radio" name="select-mode" value="manual"
+                                    onchange="teacher.toggleSelectionMode('manual')"> Manual Selection
+                            </label>
+                        </div>
+
+                        <!-- Auto Selection Container -->
+                        <div id="auto-select-container">
+                            <div class="level-distribution">
+                                <label>Easy %: <input type="number" id="level-easy-pct" value="33" min="0"
+                                        max="100"></label>
+                                <label>Medium %: <input type="number" id="level-medium-pct" value="33" min="0"
+                                        max="100"></label>
+                                <label>Hard %: <input type="number" id="level-hard-pct" value="34" min="0"
+                                        max="100"></label>
+                            </div>
+                            <button class="btn secondary" onclick="teacher.autoGenerateQuestions()">Auto Select</button>
+                        </div>
+
+                        <!-- Manual Selection Container -->
+                        <div id="manual-select-container" class="hidden">
+                            <div id="manual-questions-list" class="questions-list"
+                                style="max-height: 300px; overflow-y: auto; border: 1px solid #eee; padding: 10px; margin-bottom: 1rem;">
+                                <!-- Checkboxes populated dynamically -->
+                            </div>
+                            <p>Selected: <span id="manual-selected-count">0</span> questions</p>
+                        </div>
+
+                        <div id="assignment-questions-preview"></div>
+                        <div class="step-actions">
+                            <button class="btn text-btn" onclick="teacher.goToAssignmentStep(1)">Back</button>
+                            <button class="btn primary" onclick="teacher.goToAssignmentStep(3)">Next</button>
+                        </div>
+                    </div>
+
+                    <div class="step hidden" id="step-3">
+                        <h3>3. Assign to Class</h3>
+                        <select id="assign-class-section">
+                            <option value="">Select Class Section</option>
+                            <option value="Class A">Class A</option>
+                            <option value="Class B">Class B</option>
+                            <option value="Class C">Class C</option>
+                        </select>
+                        <div class="step-actions">
+                            <button class="btn text-btn" onclick="teacher.goToAssignmentStep(2)">Back</button>
+                            <button class="btn primary" onclick="teacher.confirmAssignment()">Assign Quiz</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn text-btn" onclick="app.navigateTo('teacher-dashboard')">Cancel</button>
+            </section>
+
+            <!-- Student Auth -->
+            <section id="student-auth-view" class="view hidden">
+                <div class="auth-container">
+                    <h2>Student Access</h2>
+                    <div class="tabs">
+                        <button class="tab-btn active" onclick="auth.switchTab('student', 'signin')">Sign In</button>
+                        <button class="tab-btn" onclick="auth.switchTab('student', 'signup')">Sign Up</button>
+                    </div>
+
+                    <!-- Student Sign In Form -->
+                    <form id="student-signin-form" class="auth-form">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="student-signin-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="student-signin-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Class Section</label>
+                            <select id="student-signin-section" required>
+                                <option value="">Select Class Section</option>
+                                <option value="Class A">Class A</option>
+                                <option value="Class B">Class B</option>
+                                <option value="Class C">Class C</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn primary">Sign In</button>
+                    </form>
+
+                    <!-- Student Sign Up Form -->
+                    <form id="student-signup-form" class="auth-form hidden">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="student-signup-username" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="student-signup-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Class Section</label>
+                            <select id="student-signup-section" required>
+                                <option value="">Select Class Section</option>
+                                <option value="Class A">Class A</option>
+                                <option value="Class B">Class B</option>
+                                <option value="Class C">Class C</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn primary">Sign Up</button>
+                    </form>
+                    <button class="btn text-btn" onclick="app.navigateTo('landing')">Back to Home</button>
+                </div>
+            </section>
+
+            <!-- Teacher Dashboard -->
+            <section id="teacher-dashboard-view" class="view hidden">
+                <div class="dashboard-header">
+                    <h2>Teacher Dashboard</h2>
+                    <div class="actions">
+                        <button class="btn secondary" onclick="app.navigateTo('quiz-bank')">Quiz Bank</button>
+                        <button class="btn primary" onclick="app.navigateTo('create-quiz')">Create Assignment</button>
+                    </div>
+                </div>
+                <div class="dashboard-content">
+                    <h3>Recent Activity</h3>
+                    <div id="teacher-activity-list">
+                        <!-- Activity items will be populated here -->
+                        <p class="empty-state">No recent activity.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quiz Bank View -->
+            <section id="quiz-bank-view" class="view hidden">
+                <h2>Quiz Bank</h2>
+                <div class="filters">
+                    <select id="bank-subject-select" onchange="teacher.loadBankQuestions()">
+                        <option value="">Select Subject</option>
+                        <!-- Options populated dynamically -->
+                    </select>
+                    <select id="bank-unit-select" onchange="teacher.loadBankQuestions()">
+                        <option value="">Select Unit</option>
+                        <!-- Options populated dynamically -->
+                    </select>
+                </div>
+
+                <div class="add-question-section card">
+                    <h3>Add New Question</h3>
+                    <form id="add-question-form">
+                        <div class="form-group">
+                            <label>Question Text</label>
+                            <textarea id="new-q-text" required></textarea>
+                        </div>
+                        <div class="options-grid">
+                            <input type="text" id="new-q-opt1" placeholder="Option 1" required>
+                            <input type="text" id="new-q-opt2" placeholder="Option 2" required>
+                            <input type="text" id="new-q-opt3" placeholder="Option 3" required>
+                            <input type="text" id="new-q-opt4" placeholder="Option 4" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Correct Option (1-4)</label>
+                                <select id="new-q-correct" required>
+                                    <option value="0">Option 1</option>
+                                    <option value="1">Option 2</option>
+                                    <option value="2">Option 3</option>
+                                    <option value="3">Option 4</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Level</label>
+                                <select id="new-q-level" required>
+                                    <option value="easy">Easy</option>
+                                    <option value="medium">Medium</option>
+                                    <option value="hard">Hard</option>
+                                </select>
+                            </div>
+                        </div>
+                        <input type="hidden" id="edit-q-id">
+                        <div class="form-actions" style="display: flex; gap: 10px;">
+                            <button type="submit" id="save-q-btn" class="btn primary">Add Question</button>
+                            <button type="button" id="cancel-edit-btn" class="btn secondary hidden"
+                                onclick="teacher.cancelEdit()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="bank-questions-list" class="questions-list">
+                    <!-- Questions populated here -->
+                </div>
+                <button class="btn text-btn" onclick="app.navigateTo('teacher-dashboard')">Back to Dashboard</button>
+            </section>
+
+            <!-- Create Assignment View -->
+            <section id="create-quiz-view" class="view hidden">
+                <h2>Create Assignment</h2>
+                <div class="step-wizard">
+                    <div class="step active" id="step-1">
+                        <h3>1. Select Topic</h3>
+                        <select id="assign-subject" onchange="teacher.updateAssignmentUnits()">
+                            <option value="">Select Subject</option>
+                        </select>
+                        <select id="assign-unit">
+                            <option value="">Select Unit</option>
+                        </select>
+                        <button class="btn primary" onclick="teacher.goToAssignmentStep(2)">Next</button>
+                    </div>
+
+                    <div class="step hidden" id="step-2">
+                        <h3>2. Select Questions</h3>
+                        <div class="level-distribution">
+                            <label>Easy %: <input type="number" id="level-easy-pct" value="33" min="0"
+                                    max="100"></label>
+                            <label>Medium %: <input type="number" id="level-medium-pct" value="33" min="0"
+                                    max="100"></label>
+                            <label>Hard %: <input type="number" id="level-hard-pct" value="34" min="0"
+                                    max="100"></label>
+                        </div>
+                        <button class="btn secondary" onclick="teacher.autoGenerateQuestions()">Auto Select</button>
+                        <div id="assignment-questions-preview"></div>
+                        <div class="step-actions">
+                            <button class="btn text-btn" onclick="teacher.goToAssignmentStep(1)">Back</button>
+                            <button class="btn primary" onclick="teacher.goToAssignmentStep(3)">Next</button>
+                        </div>
+                    </div>
+
+                    <div class="step hidden" id="step-3">
+                        <h3>3. Assign to Class</h3>
+                        <select id="assign-class-section">
+                            <option value="">Select Class Section</option>
+                            <option value="Class A">Class A</option>
+                            <option value="Class B">Class B</option>
+                            <option value="Class C">Class C</option>
+                        </select>
+                        <div class="step-actions">
+                            <button class="btn text-btn" onclick="teacher.goToAssignmentStep(2)">Back</button>
+                            <button class="btn primary" onclick="teacher.confirmAssignment()">Assign Quiz</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn text-btn" onclick="app.navigateTo('teacher-dashboard')">Cancel</button>
+            </section>
+
+            <!-- Student Dashboard -->
+            <section id="student-dashboard-view" class="view hidden">
+                <h2>Student Dashboard</h2>
+                <div class="dashboard-actions">
+                    <button class="btn primary" onclick="app.navigateTo('practice-setup')">Create Your Own Quiz</button>
+                </div>
+
+                <h3>Pending Assignments</h3>
+                <div id="pending-assignments-list" class="grid-list">
+                    <!-- Assignments list -->
+                    <p class="empty-state">No pending assignments.</p>
+                </div>
+            </section>
+
+            <!-- Practice Setup View -->
+            <section id="practice-setup-view" class="view hidden">
+                <h2>Practice Quiz Setup</h2>
+                <form id="practice-setup-form">
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <select id="practice-subject" onchange="student.updatePracticeUnits()" required>
+                            <option value="">Select Subject</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Unit</label>
+                        <select id="practice-unit" required>
+                            <option value="">Select Unit</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Number of Questions</label>
+                        <input type="number" id="practice-count" min="1" max="50" value="10" required>
+                    </div>
+                    <button type="submit" class="btn primary">Start Quiz</button>
+                </form>
+                <button class="btn text-btn" onclick="app.navigateTo('student-dashboard')">Back</button>
+            </section>
+
+            <!-- Quiz Interface -->
+            <section id="quiz-interface-view" class="view hidden">
+                <div class="quiz-header">
+                    <div class="timer" id="quiz-timer">Time: 00:00</div>
+                    <div class="progress">Question <span id="current-q-num">1</span>/<span id="total-q-num">10</span>
+                    </div>
+                </div>
+                <div id="quiz-container" class="quiz-container">
+                    <!-- Question rendered here -->
+                </div>
+                <div class="answer-controls" style="margin: 1rem 0; display: flex; gap: 10px; justify-content: center;">
+                    <button class="btn secondary" onclick="quiz.clearAnswer()">Clear Answer</button>
+                    <button class="btn primary" onclick="quiz.saveAnswer()">Save Answer</button>
+                </div>
+                <div class="quiz-controls">
+                    <button class="btn secondary" id="prev-q-btn" onclick="quiz.prevQuestion()">Previous</button>
+                    <button class="btn primary" id="next-q-btn" onclick="quiz.nextQuestion()">Next</button>
+                    <button class="btn success hidden" id="submit-quiz-btn" onclick="quiz.submitQuiz()">Submit
+                        Quiz</button>
+                </div>
+            </section>
+
+            <!-- Results View -->
+            <section id="results-view" class="view hidden">
+                <div class="results-card">
+                    <h2>Quiz Completed!</h2>
+                    <div class="score-display">
+                        <span id="final-score">0</span> / <span id="total-score">100</span>
+                    </div>
+                    <p id="result-message">Great job!</p>
+                    <button class="btn primary" onclick="app.returnToDashboard()">Back to Dashboard</button>
+                </div>
+            </section>
+
+            <!-- Teacher: Assignment Results List -->
+            <section id="assignment-results-view" class="view hidden">
+                <div class="dashboard-header">
+                    <h2 id="results-assignment-title">Assignment Results</h2>
+                </div>
+                <div id="assignment-results-list" class="grid-list">
+                    <!-- Student results populated here -->
+                </div>
+                <button class="btn text-btn" onclick="app.navigateTo('teacher-dashboard')">Back to Dashboard</button>
+            </section>
+
+            <!-- Teacher: Student Result Details -->
+            <section id="student-result-details-view" class="view hidden">
+                <div class="dashboard-header">
+                    <h2 id="details-student-name">Student Result</h2>
+                    <div class="score-badge" id="details-score">Score: 0/0</div>
+                </div>
+                <div id="student-answers-list" class="questions-list">
+                    <!-- Questions and answers populated here -->
+                </div>
+                <button class="btn text-btn" onclick="teacher.backToAssignmentResults()">Back to Results</button>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="confirmation-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Confirm Assignment</h3>
+            <p>Click Ok if u want to give quiz assignment to the section , if not click cancel</p>
+            <div class="modal-actions">
+                <button class="btn secondary" onclick="app.closeModal('confirmation-modal')">Cancel</button>
+                <button class="btn primary" id="confirm-assign-btn">Ok</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="timer-options-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Quiz Timer Settings</h3>
+            <p>How would you like to set the time limit for this quiz?</p>
+
+            <div id="timer-choice-buttons">
+                <button class="btn secondary" onclick="teacher.setTimer('default')">By Default (5
+                    mins/question)</button>
+                <button class="btn primary" onclick="teacher.setTimer('custom_view')">Customize</button>
+            </div>
+
+            <div id="custom-timer-input" class="hidden" style="margin-top: 1rem;">
+                <div class="form-group">
+                    <label>Enter Time Limit (in minutes):</label>
+                    <input type="number" id="custom-time-minutes" min="1" max="180" value="10">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn text-btn" onclick="teacher.resetTimerModal()">Back</button>
+                    <button class="btn primary" onclick="teacher.setTimer('custom_set')">Set Time</button>
+                </div>
+            </div>
+
+            <div class="modal-actions" style="margin-top: 1rem; border-top: 1px solid #eee; padding-top: 1rem;">
+                <button class="btn text-btn" onclick="app.closeModal('timer-options-modal')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
